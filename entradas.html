@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel de Administración - Retro</title>
+    <style>
+        body {
+            font-family: "Times New Roman", Arial, sans-serif;
+            background-color: #FFFFFF;
+            color: black;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .banner {
+            background-color: white;
+            border: 2px solid #ccc;
+            margin: 10px auto;
+            width: 468px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            color: red;
+        }
+        .box {
+            border: 2px inset #ccc;
+            background-color: #f5f5f5;
+            width: 400px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: left;
+        }
+        input, button {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            padding: 3px;
+            margin: 5px 0;
+            border: 2px inset #ccc;
+            width: 95%;
+        }
+        button {
+            background-color: #e0e0e0;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #d0d0d0;
+        }
+        a {
+            color: blue;
+            text-decoration: underline;
+        }
+        #admin-panel {
+            display: none;
+        }
+        hr {
+            border: none;
+            border-top: 1px solid #999;
+            margin: 20px auto;
+            width: 80%;
+        }
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <br>
+    <div class="banner">
+        🚗 Oferta Especial - Entradas a mitad de precio 🎟️
+    </div>
+
+    <h1><font color="purple">PANEL DE ADMINISTRACIÓN</font></h1>
+
+    <div class="box">
+        <b>Introduce la contraseña:</b><br>
+        <input type="password" id="password">
+        <button onclick="checkPassword()">Entrar</button>
+    </div>
+
+    <div id="admin-panel" class="box">
+        <h3>Administrar Entradas</h3>
+        <label>Nombre de la entrada:</label><br>
+        <input type="text" id="entradaNombre" placeholder="Ej: Concierto 2025"><br>
+        <label>Cantidad disponible:</label><br>
+        <input type="number" id="entradaCantidad" placeholder="Ej: 100"><br>
+        <button onclick="guardarEntrada()">Guardar</button>
+        <h4>Entradas guardadas:</h4>
+        <ul id="listaEntradas"></ul>
+    </div>
+
+    <hr>
+    <p><a href="#">[Inicio]</a> | <a href="#">[Buscar]</a> | <a href="#">[Contacto]</a></p>
+
+    <script>
+        function checkPassword() {
+            const password = document.getElementById("password").value;
+            const correctPassword = "escapateyadmin";
+            if (password === correctPassword) {
+                document.getElementById("admin-panel").style.display = "block";
+                cargarEntradas();
+            } else {
+                alert("Contraseña incorrecta");
+            }
+        }
+
+        function guardarEntrada() {
+            let nombre = document.getElementById("entradaNombre").value.trim();
+            let cantidad = document.getElementById("entradaCantidad").value.trim();
+
+            if (!nombre || !cantidad) {
+                alert("Completa todos los campos");
+                return;
+            }
+
+            let entradas = JSON.parse(localStorage.getItem("entradas")) || [];
+            entradas.push({ nombre, cantidad });
+            localStorage.setItem("entradas", JSON.stringify(entradas));
+
+            document.getElementById("entradaNombre").value = "";
+            document.getElementById("entradaCantidad").value = "";
+
+            cargarEntradas();
+        }
+
+        function cargarEntradas() {
+            let lista = document.getElementById("listaEntradas");
+            lista.innerHTML = "";
+            let entradas = JSON.parse(localStorage.getItem("entradas")) || [];
+
+            entradas.forEach((e, index) => {
+                let li = document.createElement("li");
+                li.textContent = `${e.nombre} - ${e.cantidad} disponibles`;
+                lista.appendChild(li);
+            });
+        }
+    </script>
+
+</body>
+</html>
